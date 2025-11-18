@@ -1,0 +1,674 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Complete color overhaul - Black, Silver, Neon theme */
+  --background: 0 0% 0%;
+  --foreground: 0 0% 95%;
+  --card: 0 0% 6%;
+  --card-foreground: 0 0% 95%;
+  --accent: 190 100% 50%;
+  --accent-secondary: 300 100% 50%;
+  --accent-tertiary: 120 100% 50%;
+  --accent-foreground: 0 0% 0%;
+  --muted: 0 0% 40%;
+  --muted-foreground: 0 0% 70%;
+  --border: 0 0% 20%;
+  --input: 0 0% 8%;
+  --ring: 190 100% 50%;
+  --radius: 0.5rem;
+
+  /* Silver tones */
+  --silver: 0 0% 85%;
+  --silver-light: 0 0% 95%;
+  --silver-dark: 0 0% 65%;
+
+  /* Neon colors */
+  --neon-cyan: 190 100% 50%;
+  --neon-magenta: 300 100% 50%;
+  --neon-lime: 120 100% 50%;
+
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 95%;
+  --card: 0 0% 6%;
+  --card-foreground: 0 0% 95%;
+  --accent: 190 100% 50%;
+  --accent-secondary: 300 100% 50%;
+  --accent-tertiary: 120 100% 50%;
+  --accent-foreground: 0 0% 0%;
+  --muted: 0 0% 40%;
+  --muted-foreground: 0 0% 70%;
+  --border: 0 0% 20%;
+  --input: 0 0% 8%;
+  --ring: 190 100% 50%;
+
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Ensure all elements have smooth transitions throughout the site */
+* {
+  transition:
+    color 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    border-color 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    filter 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: #000000;
+}
+
+/* Full-page background animation setup */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove lime/green animation constraints and optimize z-index */
+.fixed.inset-0 {
+  z-index: 0 !important;
+}
+
+/* Cyberpunk neon glow effects - removed lime glow */
+.neon-glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.6), 0 0 40px rgba(0, 200, 255, 0.3), inset 0 0 20px rgba(0, 200, 255, 0.1);
+  border: 1px solid rgba(0, 200, 255, 0.5);
+}
+
+.neon-glow-magenta {
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.6), 0 0 40px rgba(255, 0, 255, 0.3), inset 0 0 20px rgba(255, 0, 255, 0.1);
+  border: 1px solid rgba(255, 0, 255, 0.5);
+}
+
+/* Advanced cyberpunk animations */
+@keyframes neonFlicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.6), 0 0 40px rgba(0, 200, 255, 0.3), inset 0 0 20px rgba(0, 200, 255, 0.1);
+  }
+  20%,
+  24%,
+  55% {
+    box-shadow: 0 0 5px rgba(0, 200, 255, 0.2);
+  }
+}
+
+@keyframes chromaShift {
+  0% {
+    text-shadow: -2px 0 rgba(0, 200, 255, 0.8), 2px 0 rgba(255, 0, 255, 0.8), 0 0 20px rgba(0, 200, 255, 0.5);
+  }
+  50% {
+    text-shadow: -2px 0 rgba(255, 0, 255, 0.8), 2px 0 rgba(0, 255, 100, 0.8), 0 0 30px rgba(255, 0, 255, 0.5);
+  }
+  100% {
+    text-shadow: -2px 0 rgba(0, 200, 255, 0.8), 2px 0 rgba(255, 0, 255, 0.8), 0 0 20px rgba(0, 200, 255, 0.5);
+  }
+}
+
+@keyframes liquidShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes glitchAnimation {
+  0% {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 45%, 0% 45%);
+    transform: translate(-2px, -2px);
+  }
+  20% {
+    clip-path: polygon(0% 45%, 100% 45%, 100% 100%, 0% 100%);
+    transform: translate(2px, 2px);
+  }
+  40% {
+    clip-path: polygon(0% 0%, 5% 0%, 5% 100%, 0% 100%);
+    transform: translate(-2px, 2px);
+  }
+  60% {
+    clip-path: polygon(95% 0%, 100% 0%, 100% 100%, 95% 100%);
+    transform: translate(2px, -2px);
+  }
+  80% {
+    clip-path: polygon(0% 50%, 100% 50%, 100% 55%, 0% 55%);
+    transform: translate(0px, 0px);
+  }
+  100% {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(-40px) translateX(20px);
+  }
+  50% {
+    transform: translateY(-60px) translateX(-20px);
+  }
+  75% {
+    transform: translateY(-30px) translateX(40px);
+  }
+}
+
+@keyframes floatMedium {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  33% {
+    transform: translateY(-50px) translateX(-30px);
+  }
+  66% {
+    transform: translateY(-30px) translateX(30px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite !important;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-40px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.4), inset 0 0 30px rgba(0, 200, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(0, 200, 255, 0.8), inset 0 0 30px rgba(0, 200, 255, 0.4);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.neon-flicker {
+  animation: neonFlicker 0.15s infinite;
+}
+
+.chroma-shift {
+  animation: chromaShift 4s ease-in-out infinite;
+}
+
+.liquid-shift {
+  animation: liquidShift 6s ease-in-out infinite;
+}
+
+.glitch {
+  animation: glitchAnimation 2s ease infinite;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.8s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.7s ease-out;
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.slide-up {
+  animation: slideUp 0.8s ease-out;
+}
+
+.rotate-in {
+  animation: rotateIn 0.8s ease-out;
+}
+
+.orbit-pulse {
+  animation: orbitPulse 3s ease-in-out infinite;
+}
+
+.shimmer-sweep {
+  animation: shimmerSweep 3s ease-in-out infinite;
+}
+
+/* Premium cyberpunk gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #00d4ff, #0095ff, #c800ff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: liquidShift 8s ease infinite;
+  background-size: 200% 200%;
+}
+
+.gradient-text-secondary {
+  background: linear-gradient(135deg, #00ff88, #00d4ff, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism with cyberpunk style */
+.glass-effect {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 200, 255, 0.2);
+}
+
+.glass-effect-heavy {
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(0, 200, 255, 0.3);
+}
+
+/* Smooth card hover transitions */
+.card-hover-neon {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.card-hover-neon:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 0 25px rgba(0, 200, 255, 0.4), 0 0 50px rgba(0, 200, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 200, 255, 0.7);
+}
+
+/* Smooth icon hover transitions */
+.icon-hover-neon {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-hover-neon:hover {
+  transform: translateY(-10px) scale(1.2) rotate(5deg);
+  filter: drop-shadow(0 0 12px rgba(0, 200, 255, 0.7)) drop-shadow(0 0 20px rgba(255, 0, 255, 0.4));
+}
+
+/* WhatsApp floating button styling - positioned above scroll-to-top */
+.whatsapp-float {
+  position: fixed;
+  bottom: 7.5rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.9), rgba(25, 135, 84, 0.8));
+  border: 2px solid rgba(37, 211, 102, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px) scale(0.8);
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.5), 0 0 40px rgba(37, 211, 102, 0.3), inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: white;
+}
+
+.whatsapp-float.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.whatsapp-float:hover {
+  background: linear-gradient(135deg, rgba(37, 211, 102, 1), rgba(37, 211, 102, 1));
+  box-shadow: 0 0 30px rgba(37, 211, 102, 0.8), 0 0 60px rgba(37, 211, 102, 0.5), inset 0 -2px 15px rgba(0, 0, 0, 0.2), 0 0 40px rgba(37, 211, 102, 0.4);
+  transform: translateY(-8px) scale(1.15);
+}
+
+.whatsapp-float:active {
+  transform: translateY(-3px) scale(1.08);
+}
+
+/* Adjusted scroll-to-top position to accommodate WhatsApp button */
+.scroll-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.9), rgba(0, 150, 255, 0.8));
+  border: 2px solid rgba(0, 200, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px) scale(0.8);
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.5), 0 0 40px rgba(0, 200, 255, 0.3), inset 0 -2px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-to-top:hover {
+  background: linear-gradient(135deg, rgba(0, 255, 255, 1), rgba(0, 200, 255, 1));
+  box-shadow: 0 0 30px rgba(0, 200, 255, 0.8), 0 0 60px rgba(0, 200, 255, 0.5), inset 0 -2px 15px rgba(0, 0, 0, 0.2), 0 0 40px rgba(255, 0, 255, 0.3);
+  transform: translateY(-8px) scale(1.15);
+}
+
+.scroll-to-top:active {
+  transform: translateY(-3px) scale(1.08);
+}
+
+/* Premium button styling */
+.btn-neon {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.1), rgba(255, 0, 255, 0.05));
+  border: 2px solid rgba(0, 200, 255, 0.5);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-neon:hover {
+  background: linear-gradient(135deg, rgba(0, 200, 255, 0.2), rgba(255, 0, 255, 0.1));
+  border-color: rgba(0, 200, 255, 0.8);
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.5), inset 0 0 20px rgba(0, 200, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.btn-neon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.3), transparent);
+  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-neon:hover::before {
+  left: 100%;
+}
+
+/* Text glow effects */
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 200, 255, 0.8), 0 0 20px rgba(0, 200, 255, 0.5), 0 0 30px rgba(0, 200, 255, 0.3);
+}
+
+.text-glow-magenta {
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.8), 0 0 20px rgba(255, 0, 255, 0.5), 0 0 30px rgba(255, 0, 255, 0.3);
+}
+
+/* Enhanced navbar styling */
+nav {
+  background: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  border: none !important;
+  box-shadow: 0 4px 30px rgba(0, 200, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+nav:hover {
+  background: rgba(0, 0, 0, 0.9) !important;
+  box-shadow: 0 4px 30px rgba(0, 200, 255, 0.15);
+}
+
+/* Ensure sections and content are above background */
+main {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+section {
+  position: relative;
+  z-index: 10;
+  background: transparent;
+}
+
+/* Remove green section overlays */
+section:nth-child(even) {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 200, 255, 0.02) 50%, rgba(0, 0, 0, 0) 100%);
+}
+
+section:nth-child(odd) {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(255, 0, 255, 0.02) 50%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Enhanced button hover with smooth transitions */
+button {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+button:hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+/* Smooth link transitions */
+a {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+a:hover {
+  color: #00d4ff;
+  text-shadow: 0 0 10px rgba(0, 200, 255, 0.6);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Smooth input transitions */
+input,
+textarea {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border-color: rgba(0, 200, 255, 0.3);
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(0, 200, 255, 0.8);
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.3), inset 0 0 10px rgba(0, 200, 255, 0.1);
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Smooth section transitions */
+section {
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
